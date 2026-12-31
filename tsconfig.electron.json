@@ -4,6 +4,7 @@
     "module": "CommonJS",
     "moduleResolution": "Node10",
     "strict": true,
+    "esModuleInterop": true,
     "outDir": "dist",
     "rootDir": ".",
     "skipLibCheck": true,
