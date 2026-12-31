@@ -1,41 +1,38 @@
-# MAHAN DISK TOOL (MDT): فاز ۱
+# MAHAN DISK TOOL (MDT) 1.0.0
+
+ابزار فارسی تشخیص و مدیریت دیسک برای Windows 10/11 (x64).
+
+## دریافت فایل نصبی
+تب **Actions** ← آخرین اجرای موفق «Build Windows installer» ← **Artifacts** ← `mdt-installer`.
+فایل امضای دیجیتال ندارد و برنامه دسترسی Administrator می‌خواهد.
+
+## امکانات
+| بخش | محل کد |
+|---|---|
+| فهرست دیسک و پارتیشن | `native-helper/Inventory.cs` |
+| SMART، NVMe health و تفسیر سلامت | `native-helper/Smart.cs`، `shared/health.ts` |
+| اسکن فقط‌خواندنی (مکث، لغو، سقف سرعت) و بنچمارک | `native-helper/Scanner.cs` |
+| فرمت، تبدیل FAT32 به NTFS، پارتیشن، chkdsk | `native-helper/Manage.cs` |
+| فعالیت دیسک و Event Log | `native-helper/Events.cs` |
+| تاریخچه SQLite و گزارش PDF/JSON | `electron/store.ts`، `electron/report.ts` |
+| صفحه‌های رابط کاربری | `frontend/src/pages/` |
+
+## ایمنی
+- helper دیسک و پارتیشن ویندوز، EFI، Recovery و page file را تغییر نمی‌دهد.
+- پیش از هر عملیات تغییردهنده، هویت دیسک دوباره بررسی و از کاربر تأیید گرفته می‌شود.
 
 ## وضعیت آزمایش
-- تست شده: منطق اعتبارسنجی و تبدیل داده (`shared/inventory.ts`)، ۴ تست.
-- **تست نشده:** Electron، رابط React، helper زبان C# و ساخت installer. هنوز روی Windows اجرا نشده‌اند.
-
-## پیش‌نیازها
-Windows 10/11 (x64)، Node.js 22، و .NET 8 SDK.
-
-توجه: پشتیبانی رسمی .NET 8 در نوامبر ۲۰۲۶ تمام شده است. بهتر است در قدم بعد به .NET 10 منتقل شود.
-
-## نصب و اجرا
-ترمینال را با **Run as administrator** باز کنید (خواندن WMI Storage معمولاً دسترسی مدیر می‌خواهد).
-
-    npm install          # نصب وابستگی‌ها
-    npm run helper       # ساخت helper
-    npm start            # اجرای برنامه
-    npm test             # تست‌ها
-    npm run dist         # ساخت installer در پوشه release
-
-فایل `.github/workflows/build.yml` نیز installer را روی GitHub Actions می‌سازد.
-
-## ساختار
-    electron/        main و preload (IPC محدود و اعتبارسنجی‌شده)
-    frontend/        React + Tailwind (فارسی، RTL)
-    shared/          قرارداد داده و اعتبارسنجی
-    native-helper/   خواندن دیسک‌ها با C# (فقط خواندنی)
-    test/            تست‌ها
-
-## آنچه کار می‌کند (پس از تأیید روی Windows)
-فهرست دیسک‌های فیزیکی، نوع، رابط، ظرفیت، Serial پنهان‌شده، وضعیت سلامت Windows، پارتیشن‌ها و لاگ عملیات.
-
-## هنوز ساخته نشده
-SMART و دما، اسکن سطح، I/O diagnostics، HEAD LAB، فرمت، مدیریت پارتیشن، Repair، Benchmark، گزارش PDF/JSON، SQLite و Chart.js.
-برای این‌ها دکمه‌ای در برنامه گذاشته نشده است.
+در GitHub Actions: تست‌های منطق، تست helper روی **دیسک مجازی** (شامل رد شدن فرمت دیسک سیستم) و باز کردن همهٔ صفحه‌ها.
+**روی سخت‌افزار واقعی آزمایش نشده است**، به‌ویژه خواندن SMART از HDD، SSD و NVMe.
 
 ## محدودیت‌ها
-- «وضعیت Windows» ارزیابی خود Windows است، نه خواندن مستقیم SMART. «سالم» بودن آن جای بکاپ را نمی‌گیرد.
-- برای اعضای Storage Spaces و برخی RAID یا USB ممکن است شماره دیسک و پارتیشن‌ها در دسترس نباشد.
-- helper فعلاً به‌صورت پردازش کوتاه‌مدت اجرا می‌شود، نه Windows Service، و کل برنامه با دسترسی مدیر اجرا می‌شود. پیش از افزودن فرمت باید بخش دارای دسترسی مدیر جدا شود.
-- آیکن اختصاصی و امضای دیجیتال ندارد. `package-lock.json` پس از اولین `npm install` ساخته می‌شود.
+- تعداد هد فیزیکی، تست یا خاموش کردن تک‌تک هدها پشتیبانی نمی‌شود.
+- بد سکتور فیزیکی با نرم‌افزار تعمیر نمی‌شود.
+- دیسک‌های USB، RAID و مجازی ممکن است SMART ندهند.
+- Initialize کردن دیسک خام پشتیبانی نمی‌شود. ReFS به نسخهٔ Windows بستگی دارد.
+- کل برنامه با دسترسی مدیر اجرا می‌شود.
+- پشتیبانی .NET 8 تمام شده است؛ انتقال به .NET 10 پیشنهاد می‌شود.
+
+## ساخت محلی
+Node.js 22 و .NET 8 SDK، سپس `npm install` و `npm run dist`.
+`test/integration.ps1` فقط مخصوص CI است.

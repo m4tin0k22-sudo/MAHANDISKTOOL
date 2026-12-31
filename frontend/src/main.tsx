@@ -103,7 +103,7 @@ function App() {
       case 'heads': return <HeadsPage key={key} {...props} />;
       case 'monitor': return <MonitorPage key={key} {...props} />;
       case 'reports': return <ReportsPage key={key} {...props} />;
-      default: return <Dashboard {...props} disks={data!.disks} onSelect={setSelected} go={setPage} events={events} lastScan={lastScan} />;
+      default: return <Dashboard {...props} disks={data!.disks} onSelect={(id) => { if (!running) setSelected(id); }} go={setPage} events={events} lastScan={lastScan} />;
     }
   }
 
