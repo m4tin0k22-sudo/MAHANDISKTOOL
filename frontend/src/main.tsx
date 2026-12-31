@@ -59,9 +59,9 @@ function App() {
       const result = (await window.mdt.run(command, args)) as T | null;
       if (command === 'smart' && result) {
         const id = inventory.current?.disks.find((d) => d.number === args?.disk)?.id;
-        if (id) setSmart((s) => ({ ...s, [id]: result as SmartData }));
+        if (id) setSmart((s) => ({ ...s, [id]: result as unknown as SmartData }));
       }
-      if (command === 'scan' && result) setLastScan(result as ScanResult);
+      if (command === 'scan' && result) setLastScan(result as unknown as ScanResult);
       return result;
     } catch (e) {
       note(`${command}: ${(e as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')}`);
