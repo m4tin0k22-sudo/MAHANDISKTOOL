@@ -1,7 +1,7 @@
 {
   "name": "mahan-disk-tool",
   "productName": "MAHAN DISK TOOL",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "MAHAN DISK TOOL - disk inventory and diagnostics",
   "author": "MDT",
   "private": true,
@@ -13,7 +13,7 @@
     "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.json --noEmit",
     "build": "npm run typecheck && npm run build:ui && npm run build:main",
     "start": "npm run build && electron .",
-    "test": "npm run build:main && node --test test/inventory.test.cjs",
+    "test": "npm run build:main && node --test test/inventory.test.cjs test/safety.test.cjs",
     "dist": "npm run helper && npm run build && electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {},
@@ -27,6 +27,8 @@
     "electron-builder": "^26.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "chart.js": "^4.4.0",
+    "playwright-core": "^1.55.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0"

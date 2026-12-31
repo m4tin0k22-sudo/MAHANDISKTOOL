@@ -9,6 +9,8 @@ export interface Partition {
   fileSystem: string | null;
   label: string | null;
   freeBytes: number | null;
+  /** System, boot, recovery or page file partition. */
+  isProtected: boolean;
 }
 
 export interface Disk {
@@ -38,15 +40,6 @@ export interface SystemInfo {
   arch: string;
   ramBytes: number;
   uptimeSeconds: number;
-}
-
-export interface MdtApi {
-  getSystem(): Promise<SystemInfo>;
-  getInventory(): Promise<Inventory>;
-  revealSerial(diskId: string): Promise<string | null>;
-  minimize(): void;
-  toggleMaximize(): void;
-  close(): void;
 }
 
 const BUS: Record<number, string> = {
@@ -96,6 +89,7 @@ function parsePartition(value: unknown): Partition | null {
     fileSystem: text(p.fileSystem),
     label: text(p.label),
     freeBytes: num(p.freeBytes),
+    isProtected: p.isProtected !== false,
   };
 }
 
